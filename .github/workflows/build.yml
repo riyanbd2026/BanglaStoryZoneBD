@@ -37,6 +37,14 @@ jobs:
       - name: Extract project ZIP
         run: unzip -q BanglaStoryZoneBD_Native_v2.zip -d extracted
 
+      - name: Add Firebase client configuration
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: |
+          if [ -n "$FIREBASE_CONFIG_JSON" ]; then
+            printf '%s' "$FIREBASE_CONFIG_JSON" > extracted/BanglaStoryZoneBD_Native_v2/app/google-services.json
+          fi
+
       - name: Build APK
         run: |
           cd extracted/BanglaStoryZoneBD_Native_v2
